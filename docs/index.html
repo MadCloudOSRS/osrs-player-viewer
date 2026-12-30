@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://tools.runescape.wiki; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Dress an Old School RuneScape character and play its animations in 3D.">
+<title>OSRS Player Viewer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cg fill='%23ff981f'%3E%3Ccircle cx='8' cy='4.5' r='3'/%3E%3Cpath d='M2.5 14.5a5.5 5.5 0 0 1 11 0z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="viewer.js"></script>
+</head>
+<body>
+<header><h1>Player Viewer</h1></header>
+<nav aria-label="Outfit">
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tab-equipment" aria-controls="equipment" aria-selected="true">Equipment</button>
+    <button type="button" role="tab" id="tab-character" aria-controls="character" aria-selected="false">Character</button>
+  </div>
+  <section id="equipment" role="tabpanel" aria-labelledby="tab-equipment">
+    <div id="slots"></div>
+    <input id="search" type="search" autocomplete="off" placeholder="Search items" aria-label="Search all items">
+    <div id="list"></div>
+    <div id="stats" popover></div>
+  </section>
+  <section id="character" role="tabpanel" aria-labelledby="tab-character" hidden></section>
+</nav>
+<main>
+  <div id="stage">
+    <canvas id="gl" tabindex="0" role="application" aria-label="The character in 3D. Arrow keys turn, plus and minus zoom, shift with arrow keys moves, 0 resets."></canvas>
+    <div id="title"><h2 id="name"></h2><small id="info" role="status"></small></div>
+    <div id="controls" role="group" aria-label="Camera">
+      <button type="button" id="spin" aria-pressed="false">Spin</button>
+      <button type="button" id="out" aria-label="Zoom out">−</button>
+      <button type="button" id="in" aria-label="Zoom in">+</button>
+      <button type="button" id="reset">Reset</button>
+    </div>
+  </div>
+  <div class="row">
+    <div id="moves" role="group" aria-label="Moves of the weapon"></div>
+    <select id="emotes" aria-label="Emotes"><option value="">Emotes</option></select>
+    <input id="all" type="search" list="names" autocomplete="off" placeholder="Search animations" aria-label="All animations">
+    <datalist id="names"></datalist>
+  </div>
+  <div class="row">
+    <button type="button" id="pause">Pause</button>
+    <button type="button" id="back" aria-label="Previous frame">Previous</button>
+    <button type="button" id="next" aria-label="Next frame">Next</button>
+    <small id="count"></small>
+    <a id="wiki" role="link" target="_blank" rel="noopener noreferrer">Wiki</a>
+  </div>
+</main>
+<footer>Created using intellectual property belonging to Jagex Limited under the terms of Jagex's Fan Content Policy. This content is not endorsed by or affiliated with Jagex.</footer>
+</body>
+</html>

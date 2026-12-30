@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+
+# The readme is the only document here
+*.md
+!/README.md
