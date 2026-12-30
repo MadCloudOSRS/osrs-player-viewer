@@ -4,16 +4,9 @@ Dress an Old School RuneScape character with any item in the game and play its a
 body, hair and colours, try weapons with their own moves, play every emote, add up the stats of the gear and copy the
 address to share what is on screen.
 
-## Run it locally
+**Open it here: <https://madcloudosrs.github.io/osrs-player-viewer/>**
 
-The site in `docs/` is static and has no dependencies, but a browser only loads it from a web server:
-
-```sh
-python3 -m http.server --directory docs
-```
-
-Then open <http://localhost:8000>. It needs a browser with WebGL and the popover API: Chrome 114, Firefox 125, Safari 17
-or newer.
+It needs a browser with WebGL and the popover API: Chrome 114, Firefox 125, Safari 17 or newer.
 
 ## Update it after a game update
 
